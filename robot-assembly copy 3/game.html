@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robot Assembly — Game</title>
+<style>
+  body {
+    background: #111;
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  #canvasContainer {
+    width: 90vw;
+    max-width: 600px;
+    aspect-ratio: 3/4;
+    position: relative;
+    background: #0a0a0a;
+    border: 3px solid #FFD700;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(255,215,0,0.3);
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+  }
+
+  #tapCounter {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: white;
+    font-size: 1.2rem;
+    background: rgba(0,0,0,0.7);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 2px solid #00ff00;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+    z-index: 10;
+  }
+
+  /* Registration */
+  #registration {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.85);
+    padding: 25px;
+    border-radius: 15px;
+    border: 3px solid #FFD700;
+    text-align: center;
+    color: white;
+    z-index: 20;
+    width: 80%;
+    max-width: 400px;
+  }
+
+  #registration input {
+    padding: 10px;
+    font-size: 1rem;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+    width: 80%;
+  }
+
+  #registration button {
+    padding: 12px 18px;
+    font-size: 1rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(90deg,#00ffdd,#0099ff);
+    color: #111;
+    font-weight: bold;
+    margin-top: 10px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #00ffdd;
+  }
+
+  #registration button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #00ffdd;
+  }
+
+  #countdownDisplay {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 2px 2px 6px #000;
+    display: none;
+    z-index: 25;
+  }
+
+  #leaderboard {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.8);
+    padding: 15px 20px;
+    border-radius: 15px;
+    border: 2px solid #FFD700;
+    z-index: 20;
+    display: none;
+  }
+
+  #leaderboard ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  #leaderboard li {
+    font-size: 1rem;
+    margin: 3px 0;
+  }
+</style>
+</head>
+<body>
+
+<div id="canvasContainer">
+  <canvas id="robotCanvas"></canvas>
+  <div id="tapCounter">Taps: 0</div>
+</div>
+
+<!-- Registration -->
+<div id="registration">
+  <h2>Enter Your Name</h2>
+  <input type="text" id="playerNameInput" placeholder="Your Name">
+  <br>
+  <button id="registerBtn">Register</button>
+</div>
+
+<!-- Countdown -->
+<div id="countdownDisplay"></div>
+
+<!-- Leaderboard -->
+<div id="leaderboard">
+  <h3>Leaderboard</h3>
+  <ul id="leaderboardList"></ul>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-database-compat.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

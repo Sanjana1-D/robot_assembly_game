@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Robot Assembly — Landing</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body { 
+    background: #111; color: #fff; font-family: 'Segoe UI', Arial, sans-serif; 
+    display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; 
+  }
+  .card { 
+    background: rgba(0,0,0,0.9); padding: 30px; border-radius: 15px; border: 4px solid #FFD700; 
+    text-align: center; width: 90vw; max-width: 500px; box-shadow: 0 0 25px rgba(255,215,0,0.4);
+  }
+  h1 { font-size: 2rem; color: #FFD700; margin-bottom: 15px; text-shadow: 2px 2px 5px #000; }
+  .small { color: #ccc; font-size: 0.95rem; }
+  button { 
+    background: linear-gradient(90deg,#00ffdd,#0099ff); 
+    color: #111; border:none; padding:12px 20px; border-radius:10px; cursor:pointer; 
+    margin:10px; font-weight:700; font-size:1rem; transition: 0.3s; box-shadow: 0 0 10px #00ffdd;
+  }
+  button:hover { transform: scale(1.05); box-shadow: 0 0 20px #00ffdd; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Robot Assembly — Choose Role</h1>
+    <p class="small">Select whether you are the Admin (manage event) or a Candidate (play the speedrun).</p>
+    <div style="margin-top:18px;">
+      <button onclick="location.href='game.html'">I'm a Candidate (Play)</button>
+      <button onclick="location.href='admin.html'">I'm Admin (Login)</button>
+    </div>
+  </div>
+</body>
+</html>
